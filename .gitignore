@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Credentials (CRITICAL)
+moysklad-sync-key.json
+*.json
+!bom_models_800.csv
+!settings.json
+
+# IDE
+.vscode/
+.idea/

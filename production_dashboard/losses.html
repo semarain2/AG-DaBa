@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Брак и потери</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --purple: #a78bfa;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .stat.defect .stat-value {
+            color: var(--red);
+        }
+
+        .stat.loss .stat-value {
+            color: var(--orange);
+        }
+
+        .stat.surplus .stat-value {
+            color: var(--green);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: var(--hover);
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px 20px;
+            border-left: 4px solid var(--muted);
+        }
+
+        .item.defect {
+            border-left-color: var(--red);
+        }
+
+        .item.loss {
+            border-left-color: var(--orange);
+        }
+
+        .item.surplus {
+            border-left-color: var(--green);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-date {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .item-flow {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .item-in {
+            color: var(--orange);
+        }
+
+        .item-out {
+            color: var(--green);
+        }
+
+        .item-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .item-stats span {
+            font-weight: 600;
+        }
+
+        .item-stats .negative {
+            color: var(--red);
+        }
+
+        .item-stats .positive {
+            color: var(--green);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⚠️ Брак и потери в производстве</h1>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="defects">🚫 Брак</div>
+            <div class="tab" data-tab="losses">📉 Потери</div>
+            <div class="tab" data-tab="surplus">📈 Излишки</div>
+        </div>
+
+        <div id="defects-tab" class="tab-content">
+            <div class="list" id="defects-list"></div>
+        </div>
+        <div id="losses-tab" class="tab-content hidden">
+            <div class="list" id="losses-list"></div>
+        </div>
+        <div id="surplus-tab" class="tab-content hidden">
+            <div class="list" id="surplus-list"></div>
+        </div>
+    </div>
+
+    <script>
+        let data = null;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('losses.json');
+                data = await resp.json();
+                render();
+            } catch (e) {
+                document.getElementById('defects-list').innerHTML = '<div style="color:var(--muted);padding:40px">Запустите: py analyze_losses.py</div>';
+            }
+        }
+
+        function render() {
+            const s = data.summary;
+            document.getElementById('summary').innerHTML = `
+                <div class="stat defect"><div class="stat-value">${s.total_defects}</div><div class="stat-label">Брак</div></div>
+                <div class="stat loss"><div class="stat-value">${s.total_with_losses}</div><div class="stat-label">С потерями</div></div>
+                <div class="stat loss"><div class="stat-value">${Math.round(s.total_loss_qty).toLocaleString('ru')}</div><div class="stat-label">Потеряно ед.</div></div>
+                <div class="stat surplus"><div class="stat-value">${s.total_with_surplus}</div><div class="stat-label">С излишками</div></div>
+            `;
+
+            renderList('defects-list', data.defects, 'defect');
+            renderList('losses-list', data.losses, 'loss');
+            renderList('surplus-list', data.surplus, 'surplus');
+        }
+
+        function renderList(id, items, type) {
+            document.getElementById(id).innerHTML = items.length ? items.map(item => `
+                <div class="item ${type}">
+                    <div class="item-header">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-date">${item.date}</div>
+                    </div>
+                    <div class="item-flow">
+                        <span class="item-in">Вход: ${item.materials.join(', ') || '—'}</span><br>
+                        <span class="item-out">Выход: ${item.products.join(', ') || '—'}</span>
+                    </div>
+                    <div class="item-stats">
+                        <div>Материалов: <span>${item.materials_qty}</span></div>
+                        <div>Продукции: <span>${item.products_qty}</span></div>
+                        <div>Разница: <span class="${item.diff < 0 ? 'negative' : 'positive'}">${item.diff > 0 ? '+' : ''}${item.diff}</span></div>
+                        ${item.loss_pct ? `<div>Потери: <span class="negative">${item.loss_pct}%</span></div>` : ''}
+                        ${item.surplus_pct ? `<div>Излишки: <span class="positive">+${item.surplus_pct}%</span></div>` : ''}
+                        <div>Труд: <span>${Math.round(item.labour).toLocaleString('ru')} сом</span></div>
+                    </div>
+                </div>
+            `).join('') : '<div style="color:var(--muted);padding:20px">Нет данных</div>';
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                tab.classList.add('active');
+                document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+            });
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

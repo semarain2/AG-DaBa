@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расход сырья на партию</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .search:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .batch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .batch {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .batch:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .batch.defect {
+            border-left: 4px solid var(--red);
+        }
+
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .batch-name {
+            font-weight: 600;
+            font-size: 15px;
+            max-width: 60%;
+        }
+
+        .batch-meta {
+            text-align: right;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .batch-date {
+            color: var(--accent);
+        }
+
+        .batch-stats {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .batch-stat span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .materials-section {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .flow-item {
+            background: var(--hover);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .flow-arrow {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        .flow-in {
+            border-left: 3px solid var(--orange);
+        }
+
+        .flow-out {
+            border-left: 3px solid var(--green);
+        }
+
+        .per-unit {
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 8px;
+        }
+
+        .per-unit-title {
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .per-unit-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+
+        .per-unit-value {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📦 Расход сырья на партию</h1>
+
+        <div class="summary" id="summary"></div>
+
+        <input type="text" class="search" placeholder="🔍 Поиск по названию партии..." id="search">
+
+        <div class="batch-list" id="batches"></div>
+    </div>
+
+    <script>
+        let data = null;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('batch_costs.json');
+                data = await resp.json();
+                render();
+            } catch (e) {
+                document.getElementById('batches').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Запустите: py process_batch_costs.py</div>';
+            }
+        }
+
+        function render() {
+            const s = data.summary;
+            document.getElementById('summary').innerHTML = `
+                <div class="stat"><div class="stat-value">${s.total_batches}</div><div class="stat-label">Партий</div></div>
+                <div class="stat"><div class="stat-value">${s.total_volume.toLocaleString('ru')}</div><div class="stat-label">Объём</div></div>
+                <div class="stat"><div class="stat-value">${Math.round(s.total_labour).toLocaleString('ru')}</div><div class="stat-label">Расход на труд</div></div>
+                <div class="stat"><div class="stat-value" style="color:${s.defects ? 'var(--red)' : 'var(--green)'}">${s.defects}</div><div class="stat-label">Брак</div></div>
+            `;
+
+            renderBatches(data.batches);
+        }
+
+        function renderBatches(batches) {
+            document.getElementById('batches').innerHTML = batches.map(b => `
+                <div class="batch ${b.defect ? 'defect' : ''}" data-name="${b.name}">
+                    <div class="batch-header">
+                        <div class="batch-name">${b.name}</div>
+                        <div class="batch-meta">
+                            <div class="batch-date">${b.date}</div>
+                            ${b.employee ? `<div>${b.employee}</div>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="batch-stats">
+                        <div>Объём: <span>${b.volume}</span></div>
+                        <div>Труд: <span>${b.labourCost} сом/ед</span></div>
+                        ${b.defect ? '<div style="color:var(--red)">⚠️ БРАК</div>' : ''}
+                    </div>
+                    
+                    <div class="materials-section">
+                        <div class="section-title">Поток производства</div>
+                        <div class="flow">
+                            ${b.materials.map(m => `<div class="flow-item flow-in">${m.name}: <strong>${m.quantity}</strong></div>`).join('')}
+                            ${b.materials.length && b.products.length ? '<div class="flow-arrow">→</div>' : ''}
+                            ${b.products.map(p => `<div class="flow-item flow-out">${p.name}: <strong>${p.quantity}</strong></div>`).join('')}
+                        </div>
+                        
+                        ${b.materials_per_unit.length ? `
+                            <div class="per-unit">
+                                <div class="per-unit-title">📐 Расход на 1 единицу продукции</div>
+                                ${b.materials_per_unit.map(m => `
+                                    <div class="per-unit-row">
+                                        <span>${m.material}</span>
+                                        <span class="per-unit-value">${m.per_unit} ед.</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filtered = data.batches.filter(b => b.name.toLowerCase().includes(q));
+            renderBatches(filtered);
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

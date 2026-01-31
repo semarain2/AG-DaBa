@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МойСклад Analytics | Главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .dashboards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            text-decoration: none;
+            color: #1e3a5f;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-arrow {
+            display: inline-block;
+            margin-top: 16px;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📊 МойСклад Analytics</h1>
+
+    <div class="dashboards-grid">
+        <a href="dashboard/index.html" class="dashboard-card">
+            <div class="card-icon">📈</div>
+            <div class="card-title">Аналитика продаж</div>
+            <div class="card-description">
+                Выручка, прибыль, товары, контрагенты, упущенная прибыль.
+                Помесячный график с фильтром по организациям.
+            </div>
+            <span class="card-arrow">Открыть →</span>
+        </a>
+
+        <a href="production_dashboard/index.html" class="dashboard-card">
+            <div class="card-icon">🏭</div>
+            <div class="card-title">Производственный конвейер</div>
+            <div class="card-description">
+                Граф станков, загрузка, очереди, узкие горлышки.
+                Производственные задания в реальном времени.
+            </div>
+            <span class="card-arrow">Открыть →</span>
+        </a>
+
+        <a href="dashboard/index.html#lostprofit" class="dashboard-card">
+            <div class="card-icon">📉</div>
+            <div class="card-title">Упущенная прибыль</div>
+            <div class="card-description">
+                Анализ периодов без продаж, потенциальная выручка,
+                рекомендации по товарам.
+            </div>
+            <span class="card-arrow">Открыть →</span>
+        </a>
+
+        <a href="#" class="dashboard-card" style="opacity: 0.6; pointer-events: none;">
+            <div class="card-icon">💰</div>
+            <div class="card-title">Финансовый дашборд</div>
+            <div class="card-description">
+                Прибыль/убыток, рентабельность, денежный поток.
+                (В разработке)
+            </div>
+            <span class="card-arrow">Скоро →</span>
+        </a>
+    </div>
+
+    <footer>
+        BigQuery: moysklad-cloudreports | Данные обновляются ежедневно
+    </footer>
+</body>
+
+</html>

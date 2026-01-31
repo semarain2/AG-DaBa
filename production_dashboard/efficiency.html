@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эффективность расхода</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .stat.red .stat-value {
+            color: var(--red);
+        }
+
+        .stat.green .stat-value {
+            color: var(--green);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            background: var(--hover);
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .item.overuse {
+            border-left: 4px solid var(--red);
+        }
+
+        .item.underuse {
+            border-left: 4px solid var(--green);
+        }
+
+        .item.normal {
+            border-left: 4px solid var(--accent);
+        }
+
+        .item-main {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .item-meta {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .item-flow {
+            font-size: 13px;
+        }
+
+        .item-flow .in {
+            color: var(--orange);
+        }
+
+        .item-flow .out {
+            color: var(--green);
+        }
+
+        .item-stats {
+            text-align: right;
+            min-width: 180px;
+        }
+
+        .ratio {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .ratio-label {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .deviation {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .deviation.positive {
+            color: var(--red);
+        }
+
+        .deviation.negative {
+            color: var(--green);
+        }
+
+        .avg {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .ops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .op-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .op-name {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .op-stats {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .op-stats span {
+            color: var(--text);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📐 Эффективность расхода материалов</h1>
+        <p class="subtitle">Сравнение расхода на единицу продукции со средним по типу операции</p>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="ops-grid" id="ops"></div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="overuse">🔴 Перерасход</div>
+            <div class="tab" data-tab="underuse">🟢 Экономия</div>
+            <div class="tab" data-tab="normal">🔵 Норма</div>
+        </div>
+
+        <div id="overuse-tab" class="tab-content">
+            <div class="list" id="overuse-list"></div>
+        </div>
+        <div id="underuse-tab" class="tab-content hidden">
+            <div class="list" id="underuse-list"></div>
+        </div>
+        <div id="normal-tab" class="tab-content hidden">
+            <div class="list" id="normal-list"></div>
+        </div>
+    </div>
+
+    <script>
+        let data = null;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('efficiency.json?t=' + Date.now());
+                data = await resp.json();
+                render();
+            } catch (e) {
+                document.getElementById('overuse-list').innerHTML = '<div style="color:var(--muted);padding:40px">Запустите: py analyze_efficiency.py</div>';
+            }
+        }
+
+        function render() {
+            const s = data.summary;
+            document.getElementById('summary').innerHTML = `
+                <div class="stat"><div class="stat-value">${s.total_analyzed}</div><div class="stat-label">Проанализировано</div></div>
+                <div class="stat red"><div class="stat-value">${s.overuse_count}</div><div class="stat-label">Перерасход (>20%)</div></div>
+                <div class="stat green"><div class="stat-value">${s.underuse_count}</div><div class="stat-label">Экономия (<-20%)</div></div>
+                <div class="stat"><div class="stat-value">${s.avg_deviation > 0 ? '+' : ''}${s.avg_deviation}%</div><div class="stat-label">Среднее отклонение</div></div>
+            `;
+
+            // Операции (если есть)
+            if (data.by_operation) {
+                document.getElementById('ops').innerHTML = Object.entries(data.by_operation).map(([name, op]) => `
+                    <div class="op-card">
+                        <div class="op-name">Партия ${name}</div>
+                        <div class="op-stats">
+                            Этапов: <span>${op.count}</span><br>
+                            Средний расход: <span>${op.avg_ratio}</span> мат/ед<br>
+                            Мин: <span>${op.min_ratio}</span> — Макс: <span>${op.max_ratio}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderList('overuse-list', data.overuse, 'overuse');
+            renderList('underuse-list', data.underuse, 'underuse');
+            renderList('normal-list', data.normal, 'normal');
+        }
+
+        function renderList(id, items, type) {
+            document.getElementById(id).innerHTML = items.length ? items.map(item => `
+                <div class="item ${type}">
+                    <div class="item-main">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-meta">
+                            ${item.date}<br>
+                            <span style="color:var(--purple)">${item.transform_key || ''}</span>
+                            ${item.sample_count > 1 ? ` (${item.sample_count} примеров)` : ' (единственный)'}
+                        </div>
+                        <div class="item-flow">
+                            <div style="margin-bottom:8px;">
+                                <strong style="color:var(--orange)">📦 Материалы (вход):</strong><br>
+                                ${item.materials.map(m => {
+                const devClass = m.deviation > 10 ? 'color:var(--red);font-weight:bold' : (m.deviation < -10 ? 'color:var(--green)' : '');
+                const devText = m.deviation !== undefined && m.avg_per_unit ? ` (${m.deviation > 0 ? '+' : ''}${m.deviation}% от ср. ${m.avg_per_unit})` : '';
+                return `• ${m.name}: <strong>${m.qty}</strong> ед → <span style="${devClass}">${m.per_unit} на 1шт</span>${devText}`;
+            }).join('<br>') || '—'}
+                            </div>
+                            <div>
+                                <strong style="color:var(--green)">✅ Продукция (выход):</strong><br>
+                                ${item.products.map(p => `• ${p.name}: <strong>${p.qty}</strong> ед`).join('<br>') || '—'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item-stats">
+                        <div class="ratio">${item.ratio.toFixed(2)}</div>
+                        <div class="ratio-label">мат/ед продукции</div>
+                        <div class="avg" style="margin-top:8px">(${item.sample_count} примеров)</div>
+                        <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--hover);font-size:12px;color:var(--muted)">
+                            Всего материалов: <strong>${item.materials_qty}</strong><br>
+                            Всего продукции: <strong>${item.products_qty}</strong>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<div style="color:var(--muted);padding:20px">Нет данных</div>';
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                tab.classList.add('active');
+                document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+            });
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

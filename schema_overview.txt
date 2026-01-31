@@ -1,0 +1,2445 @@
+============================================================
+BIGQUERY DATABASE STRUCTURE
+Project: moysklad-cloudreports
+============================================================
+
+Found 1 dataset(s):
+
+
+============================================================
+DATASET: MoiSklad
+============================================================
+Tables: 101
+
+  TABLE: brs_actual_date
+    Rows: 1
+    Size: 0.00 MB
+    Columns (2):
+      - actual_date_mos: DATE
+      - actual_time_mos: DATETIME
+
+  TABLE: brs_audit
+    Rows: 1,767,810
+    Size: 2764.88 MB
+    Columns (7):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - entity_type: STRING
+      - entity_data: STRING
+      - entity_herf: STRING
+      - event_type: STRING
+      - context_id: STRING
+
+  TABLE: brs_audit_partition
+    Rows: 1,767,810
+    Size: 2767.26 MB
+    Columns (6):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - entity_type: STRING
+      - entity_data: STRING
+      - entity_herf: STRING
+      - partition_entity_type: INTEGER
+
+  TABLE: brv_audit_latest
+    Rows: 0
+    Size: 0.00 MB
+    Columns (4):
+      - entity_type: STRING
+      - entity_id: STRING
+      - entity_data: STRING
+      - event_moment: TIMESTAMP
+
+  TABLE: brv_bundle
+    Rows: 0
+    Size: 0.00 MB
+    Columns (44):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - article: STRING
+      - archived: STRING
+      - pathName: STRING
+      - productFolder: STRING
+      - useParentVat: STRING
+      - uom: STRING
+      - images: STRING
+      - minPrice: STRING
+      - salePrices: STRING
+      - salePrices0: STRING
+      - salePrices1: STRING
+      - salePrices2: STRING
+      - salePrices3: STRING
+      - salePrices4: STRING
+      - salePrices5: STRING
+      - salePrices6: STRING
+      - salePrices7: STRING
+      - salePrices8: STRING
+      - salePrices9: STRING
+      - salePrices10: STRING
+      - salePrices11: STRING
+      - salePrices12: STRING
+      - salePrices13: STRING
+      - barcodes: STRING
+      - paymentItemType: STRING
+      - discountProhibited: STRING
+      - weight: STRING
+      - volume: STRING
+      - trackingType: STRING
+      - components: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_bundle_components
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - assortment: STRING
+      - quantity: STRING
+      - attributes: STRING
+
+  TABLE: brv_cashin
+    Rows: 0
+    Size: 0.00 MB
+    Columns (28):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - project: STRING
+      - sum: STRING
+      - agent: STRING
+      - state: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - paymentPurpose: STRING
+      - vatSum: STRING
+      - operations: STRING
+      - attributes: STRING
+
+  TABLE: brv_cashout
+    Rows: 0
+    Size: 0.00 MB
+    Columns (27):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - project: STRING
+      - sum: STRING
+      - agent: STRING
+      - state: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - vatSum: STRING
+      - expenseItem: STRING
+      - attributes: STRING
+
+  TABLE: brv_commissionreportin
+    Rows: 0
+    Size: 0.00 MB
+    Columns (39):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - project: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate_value: STRING
+      - rate: STRING
+      - sum: STRING
+      - contract: STRING
+      - agent: STRING
+      - organization: STRING
+      - state: STRING
+      - agentAccount: STRING
+      - organizationAccount: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - commissionPeriodStart: STRING
+      - commissionPeriodEnd: STRING
+      - rewardType: STRING
+      - commitentSum: STRING
+      - payments: STRING
+      - payedSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_commissionreportin_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - reward: STRING
+      - attributes: STRING
+
+  TABLE: brv_commissionreportin_returnToCommissionerPositions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - reward: STRING
+      - attributes: STRING
+
+  TABLE: brv_contract
+    Rows: 0
+    Size: 0.00 MB
+    Columns (25):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - moment: STRING
+      - sum: STRING
+      - contractType: STRING
+      - agent: STRING
+      - ownAgent: STRING
+      - agentAccount: STRING
+      - organizationAccount: STRING
+      - state: STRING
+      - rate_value: STRING
+      - rate: STRING
+      - printed: STRING
+      - published: STRING
+      - attributes: STRING
+
+  TABLE: brv_counterparty
+    Rows: 0
+    Size: 0.00 MB
+    Columns (26):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - state: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - created: STRING
+      - companyType: STRING
+      - legalTitle: STRING
+      - legalAddress: STRING
+      - legalAddressFull: STRING
+      - inn: STRING
+      - kpp: STRING
+      - accounts: STRING
+      - tags: STRING
+      - notes: STRING
+      - salesAmount: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_counterpartyadjustment
+    Rows: 0
+    Size: 0.00 MB
+    Columns (21):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - sum: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_country
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - attributes: STRING
+
+  TABLE: brv_currency
+    Rows: 0
+    Size: 0.00 MB
+    Columns (18):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - system: STRING
+      - name: STRING
+      - fullName: STRING
+      - rate: STRING
+      - multiplicity: STRING
+      - indirect: STRING
+      - rateUpdateType: STRING
+      - code: STRING
+      - isoCode: STRING
+      - majorUnit: STRING
+      - minorUnit: STRING
+      - archived: STRING
+      - default: STRING
+      - attributes: STRING
+
+  TABLE: brv_customentity
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - attributes: STRING
+
+  TABLE: brv_customerorder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (45):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - contract: STRING
+      - rate_value: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - organization: STRING
+      - deliveryPlannedMoment: STRING
+      - state: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - shippedSum: STRING
+      - invoicedSum: STRING
+      - reservedSum: STRING
+      - shipmentAddress: STRING
+      - postalCode: STRING
+      - city: STRING
+      - demands: STRING
+      - payments: STRING
+      - invoicesOut: STRING
+      - project: STRING
+      - description: STRING
+      - salesChannel: STRING
+      - attributes: STRING
+
+  TABLE: brv_customerorder_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - shipped: STRING
+      - reserve: STRING
+      - attributes: STRING
+
+  TABLE: brv_demand
+    Rows: 0
+    Size: 0.00 MB
+    Columns (41):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - sum: STRING
+      - rate_value: STRING
+      - rate: STRING
+      - contract: STRING
+      - store: STRING
+      - state: STRING
+      - agent: STRING
+      - salesChannel: STRING
+      - organization: STRING
+      - organizationAccount: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - overhead: STRING
+      - payedSum: STRING
+      - shipmentAddress: STRING
+      - postalCode: STRING
+      - city: STRING
+      - project: STRING
+      - customerOrder: STRING
+      - payments: STRING
+      - attributes: STRING
+
+  TABLE: brv_demand_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - overhead: STRING
+      - cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_employee
+    Rows: 0
+    Size: 0.00 MB
+    Columns (21):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - created: STRING
+      - uid: STRING
+      - email: STRING
+      - phone: STRING
+      - lastName: STRING
+      - fullName: STRING
+      - shortFio: STRING
+      - cashiers: STRING
+      - attributes: STRING
+
+  TABLE: brv_enter
+    Rows: 0
+    Size: 0.00 MB
+    Columns (24):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - attributes: STRING
+
+  TABLE: brv_enter_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - assortment: STRING
+      - overhead: STRING
+      - attributes: STRING
+
+  TABLE: brv_expenseitem
+    Rows: 0
+    Size: 0.00 MB
+    Columns (11):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - updated: STRING
+      - name: STRING
+      - description: STRING
+      - code: STRING
+      - externalCode: STRING
+      - attributes: STRING
+
+  TABLE: brv_facturein
+    Rows: 0
+    Size: 0.00 MB
+    Columns (24):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate_value: STRING
+      - rate: STRING
+      - sum: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - supplies: STRING
+      - attributes: STRING
+
+  TABLE: brv_group
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - name: STRING
+      - index: STRING
+      - attributes: STRING
+
+  TABLE: brv_internalorder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (26):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_internalorder_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (11):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_inventory
+    Rows: 0
+    Size: 0.00 MB
+    Columns (23):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - sum: STRING
+      - printed: STRING
+      - published: STRING
+      - store: STRING
+      - organization: STRING
+      - state: STRING
+      - positions: STRING
+      - losses: STRING
+      - enters: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_inventory_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - assortment: STRING
+      - correctionAmount: STRING
+      - calculatedQuantity: STRING
+      - correctionSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_invoicein
+    Rows: 0
+    Size: 0.00 MB
+    Columns (36):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - description: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate_value: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - project: STRING
+      - agent: STRING
+      - organization: STRING
+      - organizationAccount: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - shippedSum: STRING
+      - incomingNumber: STRING
+      - purchaseOrder: STRING
+      - payments: STRING
+      - attributes: STRING
+
+  TABLE: brv_invoicein_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (14):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - pack: STRING
+      - stock_cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_invoiceout
+    Rows: 0
+    Size: 0.00 MB
+    Columns (30):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - shippedSum: STRING
+      - customerOrder: STRING
+      - attributes: STRING
+
+  TABLE: brv_invoiceout_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_loginlogout
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - uid: STRING
+      - supportAccess: STRING
+      - source: STRING
+      - moment: STRING
+      - info: STRING
+      - attributes: STRING
+
+  TABLE: brv_loss
+    Rows: 0
+    Size: 0.00 MB
+    Columns (25):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - description: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - attributes: STRING
+
+  TABLE: brv_loss_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_money_byaccount
+    Rows: 0
+    Size: 0.00 MB
+    Columns (7):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - data: DATE
+      - account_name: STRING
+      - organization_name: STRING
+      - balance: FLOAT
+
+  TABLE: brv_move
+    Rows: 0
+    Size: 0.00 MB
+    Columns (25):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - sourceStore: STRING
+      - targetStore: STRING
+      - attributes: STRING
+
+  TABLE: brv_move_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - assortment: STRING
+      - overhead: STRING
+      - attributes: STRING
+
+  TABLE: brv_organization
+    Rows: 0
+    Size: 0.00 MB
+    Columns (23):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - created: STRING
+      - companyType: STRING
+      - legalTitle: STRING
+      - email: STRING
+      - accounts: STRING
+      - isEgaisEnable: STRING
+      - payerVat: STRING
+      - director: STRING
+      - directorPosition: STRING
+      - chiefAccountant: STRING
+      - attributes: STRING
+
+  TABLE: brv_paymentin
+    Rows: 0
+    Size: 0.00 MB
+    Columns (29):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - project: STRING
+      - sum: STRING
+      - agent: STRING
+      - state: STRING
+      - organization: STRING
+      - organizationAccount: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - paymentPurpose: STRING
+      - vatSum: STRING
+      - operations: STRING
+      - attributes: STRING
+
+  TABLE: brv_paymentout
+    Rows: 0
+    Size: 0.00 MB
+    Columns (30):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - project: STRING
+      - sum: STRING
+      - agent: STRING
+      - state: STRING
+      - organization: STRING
+      - organizationAccount: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - paymentPurpose: STRING
+      - vatSum: STRING
+      - operations: STRING
+      - expenseItem: STRING
+      - attributes: STRING
+
+  TABLE: brv_pricelist
+    Rows: 0
+    Size: 0.00 MB
+    Columns (20):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - printed: STRING
+      - published: STRING
+      - organization: STRING
+      - positions: STRING
+      - columns: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_pricelist_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - assortment: STRING
+      - cells: STRING
+      - attributes: STRING
+
+  TABLE: brv_processing
+    Rows: 0
+    Size: 0.00 MB
+    Columns (29):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - state: STRING
+      - files: STRING
+      - processingSum: STRING
+      - quantity: STRING
+      - processingPlan: STRING
+      - productsStore: STRING
+      - materialsStore: STRING
+      - processingOrder: STRING
+      - products: STRING
+      - materials: STRING
+      - attributes: STRING
+
+  TABLE: brv_processing_materials
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_processing_products
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingorder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (25):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - printed: STRING
+      - published: STRING
+      - store: STRING
+      - state: STRING
+      - organization: STRING
+      - deliveryPlannedMoment: STRING
+      - positions: STRING
+      - quantity: STRING
+      - processingPlan: STRING
+      - processings: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingorder_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - assortment: STRING
+      - reserve: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingplan
+    Rows: 0
+    Size: 0.00 MB
+    Columns (17):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - pathName: STRING
+      - cost: STRING
+      - materials: STRING
+      - products: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingplan_materials
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - product: STRING
+      - assortment: STRING
+      - quantity: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingplan_products
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - product: STRING
+      - assortment: STRING
+      - quantity: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingplan_stages
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - processingProcessPosition: STRING
+      - cost: STRING
+      - standardHour: STRING
+      - labourCost: STRING
+      - standardHourCost: STRING
+      - enableHourAccounting: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingplanfolder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (16):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - pathName: STRING
+      - parent: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingprocess
+    Rows: 0
+    Size: 0.00 MB
+    Columns (14):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - positions: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingprocess_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - processingstage: STRING
+      - nextPositions: STRING
+      - attributes: STRING
+
+  TABLE: brv_processingstage
+    Rows: 0
+    Size: 0.00 MB
+    Columns (17):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - standardHourCost: STRING
+      - distributionRequired: STRING
+      - allPerformers: STRING
+      - performers: STRING
+      - attributes: STRING
+
+  TABLE: brv_product
+    Rows: 0
+    Size: 0.00 MB
+    Columns (51):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - article: STRING
+      - archived: STRING
+      - pathName: STRING
+      - country: STRING
+      - productFolder: STRING
+      - useParentVat: STRING
+      - uom: STRING
+      - images: STRING
+      - minPrice: STRING
+      - salePrices: STRING
+      - salePrices0: STRING
+      - salePrices1: STRING
+      - salePrices2: STRING
+      - salePrices3: STRING
+      - salePrices4: STRING
+      - salePrices5: STRING
+      - salePrices6: STRING
+      - salePrices7: STRING
+      - salePrices8: STRING
+      - salePrices9: STRING
+      - salePrices10: STRING
+      - salePrices11: STRING
+      - salePrices12: STRING
+      - salePrices13: STRING
+      - buyPrice: STRING
+      - buyPrice_currency: STRING
+      - barcodes: STRING
+      - supplier: STRING
+      - minimumBalance: STRING
+      - paymentItemType: STRING
+      - discountProhibited: STRING
+      - weight: STRING
+      - volume: STRING
+      - packs: STRING
+      - variantsCount: STRING
+      - isSerialTrackable: STRING
+      - trackingType: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_productfolder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (16):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - pathName: STRING
+      - productFolder: STRING
+      - useParentVat: STRING
+      - attributes: STRING
+
+  TABLE: brv_productionstagecompletion
+    Rows: 0
+    Size: 0.00 MB
+    Columns (18):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - sum: STRING
+      - organization: STRING
+      - created: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_productionstagecompletion_materials
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - consumedQuantity: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_productionstagecompletion_products
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - producedQuantity: STRING
+      - assortment: STRING
+      - attributes: STRING
+
+  TABLE: brv_productiontask
+    Rows: 0
+    Size: 0.00 MB
+    Columns (28):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - materialsStore: STRING
+      - productsStore: STRING
+      - organization: STRING
+      - state: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - productionStart: STRING
+      - deliveryPlannedMoment: STRING
+      - productionRows: STRING
+      - products: STRING
+      - awaiting: STRING
+      - reserve: STRING
+      - attributes: STRING
+
+  TABLE: brv_productiontask_products
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - assortment: STRING
+      - productionRow: STRING
+      - planQuantity: STRING
+      - attributes: STRING
+
+  TABLE: brv_profit_byproduct
+    Rows: 0
+    Size: 0.00 MB
+    Columns (17):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - data: DATE
+      - assortment: STRING
+      - sellQuantity: STRING
+      - sellPrice: STRING
+      - sellCost: STRING
+      - sellSum: STRING
+      - sellCostSum: STRING
+      - returnQuantity: STRING
+      - returnPrice: STRING
+      - returnCost: STRING
+      - returnSum: STRING
+      - returnCostSum: STRING
+      - profit: STRING
+      - margin: STRING
+      - attributes: STRING
+
+  TABLE: brv_project
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - attributes: STRING
+
+  TABLE: brv_purchaseorder
+    Rows: 0
+    Size: 0.00 MB
+    Columns (37):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - deliveryPlannedMoment: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - shippedSum: STRING
+      - invoicedSum: STRING
+      - waitSum: STRING
+      - supplies: STRING
+      - payments: STRING
+      - customerOrders: STRING
+      - attributes: STRING
+
+  TABLE: brv_purchaseorder_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - shipped: STRING
+      - inTransit: STRING
+      - attributes: STRING
+
+  TABLE: brv_purchasereturn
+    Rows: 0
+    Size: 0.00 MB
+    Columns (31):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - supply: STRING
+      - payedSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_purchasereturn_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_purpose
+    Rows: 0
+    Size: 0.00 MB
+    Columns (18):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - author: STRING
+      - created: STRING
+      - updated: STRING
+      - description: STRING
+      - dueToDate: STRING
+      - implementer: STRING
+      - completed: STRING
+      - assignee: STRING
+      - done: STRING
+      - operation: STRING
+      - notes: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_retaildemand
+    Rows: 0
+    Size: 0.00 MB
+    Columns (45):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - syncId: STRING
+      - moment: STRING
+      - applicable: STRING
+      - customerOrder: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - salesChannel: STRING
+      - organization: STRING
+      - contract: STRING
+      - state: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - project: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - fiscal: STRING
+      - retailStore: STRING
+      - retailShift: STRING
+      - returns: STRING
+      - cashSum: STRING
+      - noCashSum: STRING
+      - qrSum: STRING
+      - prepaymentCashSum: STRING
+      - prepaymentNoCashSum: STRING
+      - prepaymentQrSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_retaildemand_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (14):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_retaildrawercashout
+    Rows: 0
+    Size: 0.00 MB
+    Columns (25):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - description: STRING
+      - externalCode: STRING
+      - syncId: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - retailShift: STRING
+      - attributes: STRING
+
+  TABLE: brv_retailsalesreturn
+    Rows: 0
+    Size: 0.00 MB
+    Columns (39):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - syncId: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - salesChannel: STRING
+      - organization: STRING
+      - contract: STRING
+      - state: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - demand: STRING
+      - retailStore: STRING
+      - retailShift: STRING
+      - cashSum: STRING
+      - noCashSum: STRING
+      - qrSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_retailsalesreturn_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_retailshift
+    Rows: 0
+    Size: 0.00 MB
+    Columns (33):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - syncId: STRING
+      - moment: STRING
+      - store: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - published: STRING
+      - files: STRING
+      - closeDate: STRING
+      - proceedsNoCash: STRING
+      - proceedsCash: STRING
+      - receivedNoCash: STRING
+      - receivedCash: STRING
+      - cheque: STRING
+      - retailStore: STRING
+      - bankPercent: STRING
+      - bankComission: STRING
+      - qrBankPercent: STRING
+      - qrBankComission: STRING
+      - operations: STRING
+      - paymentOperations: STRING
+      - attributes: STRING
+
+  TABLE: brv_retailstore
+    Rows: 0
+    Size: 0.00 MB
+    Columns (48):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - controlShippingStock: STRING
+      - active: STRING
+      - controlCashierChoice: STRING
+      - discountEnable: STRING
+      - discountMaxPercent: STRING
+      - priceType: STRING
+      - authTokenAttached: STRING
+      - cashiers: STRING
+      - organization: STRING
+      - store: STRING
+      - bankPercent: STRING
+      - issueOrders: STRING
+      - sellReserves: STRING
+      - lastOperationNames: STRING
+      - ofdEnabled: STRING
+      - priorityOfdSend: STRING
+      - allowCustomPrice: STRING
+      - environment: STRING
+      - state: STRING
+      - tobaccoMrcControlType: STRING
+      - allowSellTobaccoWithoutMRC: STRING
+      - markingSellingMode: STRING
+      - allowCreateProducts: STRING
+      - productFolders: STRING
+      - printAlways: STRING
+      - createPaymentInOnRetailShiftClosing: STRING
+      - createCashInOnRetailShiftClosing: STRING
+      - returnFromClosedShiftEnabled: STRING
+      - enableReturnsWithNoReason: STRING
+      - reservePrepaidGoods: STRING
+      - fiscalType: STRING
+      - minionToMasterType: STRING
+      - sendMarksForCheck: STRING
+      - qrPayEnabled: STRING
+      - qrBankPercent: STRING
+      - attributes: STRING
+
+  TABLE: brv_saleschannel
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - type: STRING
+      - attributes: STRING
+
+  TABLE: brv_salesreturn
+    Rows: 0
+    Size: 0.00 MB
+    Columns (35):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - deleted: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - rate_value: STRING
+      - sum: STRING
+      - store: STRING
+      - agent: STRING
+      - salesChannel: STRING
+      - organization: STRING
+      - contract: STRING
+      - state: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - demand: STRING
+      - payedSum: STRING
+      - attributes: STRING
+
+  TABLE: brv_salesreturn_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - attributes: STRING
+
+  TABLE: brv_service
+    Rows: 0
+    Size: 0.00 MB
+    Columns (40):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - pathName: STRING
+      - productFolder: STRING
+      - useParentVat: STRING
+      - uom: STRING
+      - minPrice: STRING
+      - salePrices: STRING
+      - salePrices0: STRING
+      - salePrices1: STRING
+      - salePrices2: STRING
+      - salePrices3: STRING
+      - salePrices4: STRING
+      - salePrices5: STRING
+      - salePrices6: STRING
+      - salePrices7: STRING
+      - salePrices8: STRING
+      - salePrices9: STRING
+      - salePrices10: STRING
+      - salePrices11: STRING
+      - salePrices12: STRING
+      - salePrices13: STRING
+      - buyPrice: STRING
+      - buyPrice_currency: STRING
+      - barcodes: STRING
+      - paymentItemType: STRING
+      - discountProhibited: STRING
+      - files: STRING
+      - attributes: STRING
+
+  TABLE: brv_state
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - name: STRING
+      - color: STRING
+      - stateType: STRING
+      - entityType: STRING
+      - attributes: STRING
+
+  TABLE: brv_stock_all
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - data: DATE
+      - assortment: STRING
+      - stockDays: STRING
+      - quantity: STRING
+      - price: FLOAT
+      - sebestoimost: FLOAT
+
+  TABLE: brv_stock_all_bystore
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - entity_herf: STRING
+      - entity_data: STRING
+      - event_moment: TIMESTAMP
+      - data: DATE
+      - month: STRING
+      - assortment: STRING
+      - store: STRING
+      - stock: STRING
+      - reserve: STRING
+      - inTransit: STRING
+      - quantity: STRING
+      - price: STRING
+      - salePrice: STRING
+      - stockDays: STRING
+
+  TABLE: brv_stock_bystore
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - data: DATE
+      - assortment: STRING
+      - store: STRING
+      - stock: STRING
+      - reserve: STRING
+      - inTransit: STRING
+
+  TABLE: brv_store
+    Rows: 0
+    Size: 0.00 MB
+    Columns (15):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - pathName: STRING
+      - address: STRING
+      - attributes: STRING
+
+  TABLE: brv_supply
+    Rows: 0
+    Size: 0.00 MB
+    Columns (32):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - owner: STRING
+      - shared: STRING
+      - group: STRING
+      - updated: STRING
+      - name: STRING
+      - externalCode: STRING
+      - moment: STRING
+      - applicable: STRING
+      - rate: STRING
+      - sum: STRING
+      - rate_value: STRING
+      - store: STRING
+      - agent: STRING
+      - organization: STRING
+      - created: STRING
+      - printed: STRING
+      - project: STRING
+      - published: STRING
+      - files: STRING
+      - positions: STRING
+      - vatEnabled: STRING
+      - vatIncluded: STRING
+      - vatSum: STRING
+      - payedSum: STRING
+      - returns: STRING
+      - purchaseOrder: STRING
+      - attributes: STRING
+
+  TABLE: brv_supply_positions
+    Rows: 0
+    Size: 0.00 MB
+    Columns (14):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - quantity: STRING
+      - price: STRING
+      - discount: STRING
+      - vat: STRING
+      - vatEnabled: STRING
+      - assortment: STRING
+      - stock_cost: STRING
+      - overhead: STRING
+      - attributes: STRING
+
+  TABLE: brv_turnover
+    Rows: 0
+    Size: 0.00 MB
+    Columns (12):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - assortment: STRING
+      - onPeriodStart_quantity: STRING
+      - income_quantity: STRING
+      - outcome_quantity: STRING
+      - onPeriodEnd_quantity: STRING
+      - onPeriodStart_sum: STRING
+      - income_sum: STRING
+      - outcome_sum: STRING
+      - onPeriodEnd_sum: STRING
+      - attributes: STRING
+
+  TABLE: brv_uom
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - updated: STRING
+      - name: STRING
+      - description: STRING
+      - code: STRING
+      - externalCode: STRING
+      - attributes: STRING
+
+  TABLE: brv_usersettings
+    Rows: 0
+    Size: 0.00 MB
+    Columns (4):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - errors: STRING
+      - attributes: STRING
+
+  TABLE: brv_variant
+    Rows: 0
+    Size: 0.00 MB
+    Columns (31):
+      - entity_id: STRING
+      - event_moment: TIMESTAMP
+      - href: STRING
+      - id: STRING
+      - accountId: STRING
+      - updated: STRING
+      - name: STRING
+      - code: STRING
+      - externalCode: STRING
+      - archived: STRING
+      - characteristics: STRING
+      - images: STRING
+      - salePrices: STRING
+      - salePrices0: STRING
+      - salePrices1: STRING
+      - salePrices2: STRING
+      - salePrices3: STRING
+      - salePrices4: STRING
+      - salePrices5: STRING
+      - salePrices6: STRING
+      - salePrices7: STRING
+      - salePrices8: STRING
+      - salePrices9: STRING
+      - salePrices10: STRING
+      - salePrices11: STRING
+      - salePrices12: STRING
+      - salePrices13: STRING
+      - barcodes: STRING
+      - discountProhibited: STRING
+      - product: STRING
+      - attributes: STRING
+
+  TABLE: dengi_balans
+    Rows: 0
+    Size: 0.00 MB
+    Columns (9):
+      - nomer_documenta: STRING
+      - data_documenta: STRING
+      - data_tekst: STRING
+      - kontragent: STRING
+      - statya_rashodov: STRING
+      - summa_prihoda: FLOAT
+      - summa_rashoda: FLOAT
+      - tip_documenta: STRING
+      - mesto: STRING
+
+  TABLE: dvizheniya_tovarov
+    Rows: 0
+    Size: 0.00 MB
+    Columns (10):
+      - data_documenta: DATE
+      - data_tekst: STRING
+      - ssylka_na_tovar: STRING
+      - kod: STRING
+      - naimenovanie_tovara: STRING
+      - naimenovanie_tovara_bez_modif: STRING
+      - gruppa1: STRING
+      - gruppa2: STRING
+      - naimenovanie_sklada: STRING
+      - kolichestvo: FLOAT
+
+  TABLE: ostatok
+    Rows: 0
+    Size: 0.00 MB
+    Columns (8):
+      - ssylka_na_tovar: STRING
+      - kod: STRING
+      - naimenovanie_tovara: STRING
+      - naimenovanie_tovara_bez_modif: STRING
+      - gruppa1: STRING
+      - gruppa2: STRING
+      - naimenovanie_sklada: STRING
+      - ostatok: FLOAT
+
+  TABLE: roznichnye_prodazhy
+    Rows: 0
+    Size: 0.00 MB
+    Columns (23):
+      - nomer_documenta: STRING
+      - data_documenta: STRING
+      - ssylka_na_check: STRING
+      - data_tekst: STRING
+      - torgovaya_tochka: STRING
+      - sotrudnik: STRING
+      - kontragent: STRING
+      - ssylka_na_tovar: STRING
+      - kod: STRING
+      - naimenovanie_tovara: STRING
+      - naimenovanie_tovara_bez_modif: STRING
+      - gruppa1: STRING
+      - gruppa2: STRING
+      - postavshchik: STRING
+      - summa: FLOAT
+      - oplacheno_nalichnymi: FLOAT
+      - oplacheno_karty: FLOAT
+      - predoplata_nalichnymi: FLOAT
+      - predoplata_karty: FLOAT
+      - kolichestvo: FLOAT
+      - summa_skidi: FLOAT
+      - sebestoimost: FLOAT
+      - typ_operacii: STRING
+
+  TABLE: rpt_prodazhi
+    Rows: 0
+    Size: 0.00 MB
+    Columns (27):
+      - tip_documenta: STRING
+      - nomer_documenta: STRING
+      - ssylka_na_document: STRING
+      - data_i_vremya_documenta: DATETIME
+      - data_documenta: DATE
+      - status: STRING
+      - ssylka_na_tovar: STRING
+      - kod: STRING
+      - article: STRING
+      - externalCode: STRING
+      - naimenovanie_tovara: STRING
+      - naimenovanie_tovara_bez_modif: STRING
+      - gruppa1: STRING
+      - gruppa2: STRING
+      - gruppa3: STRING
+      - gruppa4: STRING
+      - torgovaya_tochka: STRING
+      - ssylka_na_kontragenta: STRING
+      - kontragent: STRING
+      - ssylka_na_sotrudnika: STRING
+      - sotrudnik: STRING
+      - proekt: STRING
+      - kanal_prodazh: STRING
+      - summa: FLOAT
+      - kolichestvo: FLOAT
+      - sebestoimost: FLOAT
+      - pribil: FLOAT
+
+  TABLE: spravochnik_tovarov
+    Rows: 0
+    Size: 0.00 MB
+    Columns (13):
+      - href: STRING
+      - kod: STRING
+      - article: STRING
+      - externalCode: STRING
+      - naimenovanie_tovara: STRING
+      - naimenovanie_tovara_bez_modif: STRING
+      - gruppa_tovara: STRING
+      - postavshchik: STRING
+      - arhiv: STRING
+      - gruppa1: STRING
+      - gruppa2: STRING
+      - gruppa3: STRING
+      - gruppa4: STRING
+
+
+============================================================
+SUMMARY: TABLES WITH DATA (rows > 0)
+============================================================
+
+MoiSklad.brs_audit: 1,767,810 rows, 2764.88 MB
+  Columns: entity_id, event_moment, entity_type, entity_data, entity_herf, event_type, context_id
+
+MoiSklad.brs_audit_partition: 1,767,810 rows, 2767.26 MB
+  Columns: entity_id, event_moment, entity_type, entity_data, entity_herf, partition_entity_type
+
+MoiSklad.brs_actual_date: 1 rows, 0.00 MB
+  Columns: actual_date_mos, actual_time_mos
+
+============================================================
+SCHEMA EXPLORATION COMPLETE
+============================================================

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Batch Tracker</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --accent: #38bdf8;
+            --accent2: #22c55e;
+            --accent3: #f59e0b;
+            --accent4: #ef4444;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: var(--bg-hover);
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .search-box {
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Batch List */
+        .batch-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 16px;
+        }
+
+        .batch-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .batch-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .batch-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+            max-width: 280px;
+        }
+
+        .batch-date {
+            font-size: 13px;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .batch-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .batch-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .batch-stat .value {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Products/Materials list */
+        .items-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .items-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+
+        .item-name {
+            color: var(--text);
+        }
+
+        .item-qty {
+            color: var(--accent2);
+            font-weight: 500;
+        }
+
+        /* Top Materials */
+        .materials-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .materials-table th,
+        .materials-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .materials-table th {
+            background: var(--bg-hover);
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .materials-table tr:hover td {
+            background: var(--bg-hover);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Production Batch Tracker</h1>
+            <div class="meta" id="meta"></div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="tasks">📋 Задания</div>
+            <div class="tab" data-tab="stages">⚙️ Этапы</div>
+            <div class="tab" data-tab="materials">📦 Топ материалов</div>
+        </div>
+
+        <input type="text" class="search-box" placeholder="🔍 Поиск по названию..." id="search">
+
+        <div id="tasks-tab" class="tab-content">
+            <div class="batch-list" id="tasks-list">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+
+        <div id="stages-tab" class="tab-content hidden">
+            <div class="batch-list" id="stages-list">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+
+        <div id="materials-tab" class="tab-content hidden">
+            <table class="materials-table" id="materials-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Материал</th>
+                        <th>Код</th>
+                        <th>Всего расход</th>
+                        <th>Использований</th>
+                    </tr>
+                </thead>
+                <tbody id="materials-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let data = null;
+
+        function formatNumber(n) {
+            if (!n) return '0';
+            return n.toLocaleString('ru', { maximumFractionDigits: 2 });
+        }
+
+        async function loadData() {
+            try {
+                const response = await fetch('batch_details.json');
+                data = await response.json();
+                renderAll();
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tasks-list').innerHTML =
+                    '<div class="loading">Ошибка загрузки. Запустите fetch_batch_details.py</div>';
+            }
+        }
+
+        function renderAll() {
+            document.getElementById('meta').textContent =
+                `Обновлено: ${new Date(data.meta.generated_at).toLocaleString('ru')}`;
+
+            renderTasks(data.tasks);
+            renderStages(data.stages);
+            renderMaterials(data.top_materials);
+        }
+
+        function renderTasks(tasks) {
+            const list = document.getElementById('tasks-list');
+            list.innerHTML = tasks.map(t => `
+                <div class="batch-card" data-name="${t.name || ''}">
+                    <div class="batch-header">
+                        <div class="batch-name">${t.name || '—'}</div>
+                        <div class="batch-date">${t.date}</div>
+                    </div>
+                    <div class="batch-stats">
+                        <div class="batch-stat">
+                            📦 Продуктов: <span class="value">${t.products.length}</span>
+                        </div>
+                        ${t.productionStart ? `<div class="batch-stat">🕐 ${t.productionStart?.split(' ')[0] || ''}</div>` : ''}
+                    </div>
+                    ${t.products.length > 0 ? `
+                        <div class="items-section">
+                            <div class="items-title">Продукты</div>
+                            ${t.products.slice(0, 5).map(p => `
+                                <div class="item-row">
+                                    <span class="item-name">${p.name || p.code || '—'}</span>
+                                    <span class="item-qty">${formatNumber(p.quantity)}</span>
+                                </div>
+                            `).join('')}
+                            ${t.products.length > 5 ? `<div class="item-row" style="color:var(--text-muted)">... ещё ${t.products.length - 5}</div>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderStages(stages) {
+            const list = document.getElementById('stages-list');
+            list.innerHTML = stages.map(s => `
+                <div class="batch-card ${s.defect ? 'defect' : ''}" data-name="${s.name || ''}">
+                    <div class="batch-header">
+                        <div class="batch-name">${s.name || '—'}</div>
+                        <div class="batch-date">${s.date} ${s.defect ? '⚠️ БРАК' : ''}</div>
+                    </div>
+                    <div class="batch-stats">
+                        <div class="batch-stat">
+                            📊 Объём: <span class="value">${formatNumber(s.volume)}</span>
+                        </div>
+                        <div class="batch-stat">
+                            📦 Материалов: <span class="value">${s.materials.length}</span>
+                        </div>
+                        <div class="batch-stat">
+                            💰 Труд: <span class="value">${formatNumber(s.labourCost)}</span>
+                        </div>
+                    </div>
+                    ${s.materials.length > 0 ? `
+                        <div class="items-section">
+                            <div class="items-title">Материалы</div>
+                            ${s.materials.slice(0, 5).map(m => `
+                                <div class="item-row">
+                                    <span class="item-name">${m.name || m.code || '—'}</span>
+                                    <span class="item-qty">${formatNumber(m.consumed)}</span>
+                                </div>
+                            `).join('')}
+                            ${s.materials.length > 5 ? `<div class="item-row" style="color:var(--text-muted)">... ещё ${s.materials.length - 5}</div>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderMaterials(materials) {
+            const tbody = document.getElementById('materials-body');
+            tbody.innerHTML = materials.map((m, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${m.material_name || '—'}</td>
+                    <td>${m.material_code || '—'}</td>
+                    <td>${formatNumber(m.total_consumed)}</td>
+                    <td>${m.usage_count}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                tab.classList.add('active');
+                document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+            });
+        });
+
+        // Search
+        document.getElementById('search').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.batch-card').forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                card.style.display = name.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

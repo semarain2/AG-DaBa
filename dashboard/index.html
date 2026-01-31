@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ продаж | МойСклад Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Password Protection Modal -->
+    <div id="passwordModal"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#1e3a5f 0%,#0d1b2a 100%);display:flex;justify-content:center;align-items:center;z-index:9999;">
+        <div
+            style="background:white;padding:40px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);text-align:center;max-width:400px;">
+            <h2 style="margin:0 0 10px;color:#1e3a5f;">🔐 Аналитика продаж</h2>
+            <p style="color:#666;margin-bottom:24px;">Введите пароль для доступа</p>
+            <input type="password" id="passwordInput" placeholder="Пароль"
+                style="width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:8px;font-size:16px;margin-bottom:16px;box-sizing:border-box;text-align:center;"
+                onkeypress="if(event.key==='Enter')checkPassword()">
+            <button onclick="checkPassword()"
+                style="width:100%;padding:14px;background:linear-gradient(135deg,#3b82f6,#1e40af);color:white;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;">Войти</button>
+            <p id="passwordError" style="color:#ef4444;margin-top:12px;display:none;">Неверный пароль</p>
+        </div>
+    </div>
+    <script>
+        // Check if already authenticated on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            if (localStorage.getItem('dashboard_auth') === 'true') {
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('appContent').style.display = 'block';
+            }
+        });
+
+        function checkPassword() {
+            const pwd = document.getElementById('passwordInput').value;
+            if (pwd === 'Wind_1234') {
+                localStorage.setItem('dashboard_auth', 'true');
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('appContent').style.display = 'block';
+            } else {
+                document.getElementById('passwordError').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+    </script>
+
+    <div id="appContent" style="display:none;">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="logo">📊 Анализ продаж</h1>
+                    <div id="versionInfo" style="font-size: 11px; color: #888; margin-top: 2px;">
+                        v1.2 | <span id="dataVersion">...</span>
+                    </div>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="overview">Основная информация ℹ️</button>
+                    <button class="nav-tab" data-tab="products">Товары 📦</button>
+                    <button class="nav-tab" data-tab="counterparties">Контрагенты 👥</button>
+                    <button class="nav-tab" data-tab="lostprofit">Упущенная прибыль 📉</button>
+                    <button class="nav-tab" data-tab="production">План производства 🏭</button>
+                </nav>
+                <div class="header-right">
+                    <span class="last-updated" id="lastUpdated"></span>
+                </div>
+            </header>
+
+            <!-- Global Filters Bar -->
+            <div class="global-filters">
+                <div class="filter-group">
+                    <label class="filter-label">Дата</label>
+                    <div class="date-range">
+                        <input type="date" class="filter-input date-input" id="dateFrom" value="2024-01-01">
+                        <span class="date-separator">—</span>
+                        <input type="date" class="filter-input date-input" id="dateTo">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Группировка дат</label>
+                    <select class="filter-select" id="dateGrouping">
+                        <option value="day">Дни</option>
+                        <option value="week">Недели</option>
+                        <option value="month" selected>Месяцы</option>
+                        <option value="year">Годы</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Организация</label>
+                    <select class="filter-select" id="organizationFilter">
+                        <option value="">Все организации</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Группа1</label>
+                    <select class="filter-select" id="filterGroup1">
+                        <option value="">Нет выбранных значений</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Группа2</label>
+                    <select class="filter-select" id="filterGroup2">
+                        <option value="">Нет выбранных значений</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Группа3</label>
+                    <select class="filter-select" id="filterGroup3">
+                        <option value="">Нет выбранных значений</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Группа4</label>
+                    <select class="filter-select" id="filterGroup4">
+                        <option value="">Нет выбранных значений</option>
+                    </select>
+                </div>
+
+
+            </div>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Overview Tab -->
+                <section class="tab-content active" id="tab-overview">
+                    <!-- Additional filters for overview -->
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label class="filter-label">Наименование товара</label>
+                            <select class="filter-select" id="productNameFilter">
+                                <option value="">Нет выбранных значений</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Канал продаж</label>
+                            <select class="filter-select" id="salesChannelFilter">
+                                <option value="">Нет выбранных значений</option>
+                                <option value="Розница">Розница</option>
+                                <option value="Интернет-магазин">Интернет-магазин</option>
+                                <option value="Опт">Опт</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-revenue">
+                            <div class="kpi-label">Выручка</div>
+                            <div class="kpi-value" id="totalRevenue">-</div>
+                        </div>
+                        <div class="kpi-card kpi-profit">
+                            <div class="kpi-label">Прибыль</div>
+                            <div class="kpi-value" id="totalProfit">-</div>
+                        </div>
+                        <div class="kpi-card kpi-check">
+                            <div class="kpi-label">Средний чек</div>
+                            <div class="kpi-value" id="avgCheck">-</div>
+                        </div>
+                        <div class="kpi-card kpi-profitability">
+                            <div class="kpi-label">Рентабельность, %</div>
+                            <div class="kpi-value" id="profitability">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="chart-container chart-large">
+                            <h3 class="chart-title">Динамика по дням</h3>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- P&L Financial Chart -->
+                    <div class="charts-row">
+                        <div class="chart-container chart-large">
+                            <h3 class="chart-title">📊 Прибыли и убытки</h3>
+                            <canvas id="pnlChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Profit Chart -->
+                    <div class="charts-row">
+                        <div class="chart-container chart-large">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
+                                <h3 class="chart-title" style="margin: 0;">📈 Сравнение по годам</h3>
+                                <div style="display: flex; gap: 10px;">
+                                    <select id="monthlyMetricFilter" class="filter-select"
+                                        style="width: auto; min-width: 150px;">
+                                        <option value="revenue" selected>Выручка</option>
+                                        <option value="cost">Себестоимость</option>
+                                        <option value="opex">Операц. расходы</option>
+                                        <option value="taxes">Налоги</option>
+                                        <option value="profit">Чистая прибыль</option>
+                                    </select>
+                                    <select id="profitOrgFilter" class="filter-select"
+                                        style="width: auto; min-width: 180px;">
+                                        <option value="Все организации">Все организации</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <canvas id="monthlyProfitChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-container chart-medium">
+                            <h3 class="chart-title">Доля выручки: 5 Готовая продукция</h3>
+                            <canvas id="channelChart"></canvas>
+                        </div>
+                        <div class="chart-container chart-medium">
+                            <h3 class="chart-title">Доля выручки по группам</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Daily Table -->
+                    <div class="table-container">
+                        <h3 class="table-title">Основные показатели</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="dailyTable">
+                                <thead>
+                                    <tr>
+                                        <th>Дата</th>
+                                        <th>Организация</th>
+                                        <th>Выручка</th>
+                                        <th>Себестоимость</th>
+                                        <th>Операц. расходы</th>
+                                        <th>Налоги</th>
+                                        <th>Чистая прибыль</th>
+                                        <th>Средний чек</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Tab -->
+                <section class="tab-content" id="tab-products">
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label class="filter-label">Наименование товара</label>
+                            <input type="text" class="search-input" id="productSearch" placeholder="🔍 Поиск товара...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Группа1</label>
+                            <select class="filter-select" id="productGroup1Filter">
+                                <option value="">Все группы</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Группа2</label>
+                            <select class="filter-select" id="productGroup2Filter">
+                                <option value="">Все группы</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Прошло дней от даты посл. покупки</label>
+                            <input type="number" class="filter-input number-input" id="daysSinceLastProduct"
+                                placeholder="≥">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">ABC по выручке</label>
+                            <select class="filter-select" id="abcRevenueFilter">
+                                <option value="">Все</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Products Chart -->
+                    <div class="chart-container chart-mini">
+                        <h3 class="chart-title">Динамика по дням</h3>
+                        <canvas id="productsDynamicChart"></canvas>
+                    </div>
+
+                    <div class="table-container">
+                        <h3 class="table-title">Анализ ассортимента</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table sortable" id="productsTable">
+                                <thead>
+                                    <tr>
+                                        <th data-sort="name">↕ Наименование товара</th>
+                                        <th data-sort="group1">Группа1</th>
+                                        <th data-sort="abc_revenue">ABC по выручке</th>
+                                        <th data-sort="abc_profit">ABC по прибыли</th>
+                                        <th data-sort="revenue">Выручка</th>
+                                        <th data-sort="revenue_pct">Доля выручки, %</th>
+                                        <th data-sort="profit">Прибыль</th>
+                                        <th data-sort="profit_pct">Доля прибыли, %</th>
+                                        <th data-sort="avg_check">Средний чек</th>
+                                        <th data-sort="counterparties">Кол-во контрагентов</th>
+                                        <th data-sort="last_sale">Дата посл. покупки</th>
+                                        <th data-sort="days_since">Прошло дней</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Counterparties Tab -->
+                <section class="tab-content" id="tab-counterparties">
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label class="filter-label">Контрагент</label>
+                            <input type="text" class="search-input" id="counterpartySearch"
+                                placeholder="🔍 Поиск контрагента...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Группа1</label>
+                            <select class="filter-select" id="counterpartyGroup1Filter">
+                                <option value="">Нет выбранных значений</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Группа2</label>
+                            <select class="filter-select" id="counterpartyGroup2Filter">
+                                <option value="">Нет выбранных значений</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Наименование товара</label>
+                            <select class="filter-select" id="counterpartyProductFilter">
+                                <option value="">Нет выбранных значений</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label class="filter-label">Показатели контрагента:</label>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Выручка</label>
+                            <input type="number" class="filter-input number-input" id="minRevenue" placeholder="≥">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Прошло дней от даты посл. покупки</label>
+                            <input type="number" class="filter-input number-input" id="daysSinceLastCounterparty"
+                                placeholder="≥">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Кол-во продаж</label>
+                            <input type="number" class="filter-input number-input" id="minOrdersCount" placeholder="≥">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">ABC по выручке</label>
+                            <select class="filter-select" id="counterpartyAbcFilter">
+                                <option value="">Все</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="table-container">
+                        <h3 class="table-title">Анализ контрагентов</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table sortable" id="counterpartiesTable">
+                                <thead>
+                                    <tr>
+                                        <th data-sort="name">Контрагент</th>
+                                        <th data-sort="revenue">Выручка</th>
+                                        <th data-sort="revenue_pct">Доля выручки, %</th>
+                                        <th data-sort="abc">ABC по выручке</th>
+                                        <th data-sort="avg_check">Средний чек</th>
+                                        <th data-sort="orders">Продано, шт</th>
+                                        <th data-sort="last_order">Дата посл. покупки</th>
+                                        <th data-sort="days_since">Прошло дней</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lost Profit Tab -->
+                <section class="tab-content" id="tab-lostprofit">
+                    <!-- Methodology Explanation -->
+                    <details class="methodology-section"
+                        style="background: #fff3cd; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; border-left: 4px solid #ffc107;">
+                        <summary style="cursor: pointer; font-weight: 600; color: #664d03;">📊 Как рассчитывается
+                            упущенная
+                            прибыль? (нажмите для подробностей)</summary>
+                        <div style="margin-top: 1rem; color: #664d03; font-size: 0.9rem; line-height: 1.6;">
+                            <p><strong>Метод: Анализ разрывов в продажах (с фильтрацией выбросов)</strong></p>
+                            <ol style="margin-left: 1.5rem;">
+                                <li><strong>Фильтрация выбросов:</strong> Крупные разовые заказы (>5× медианы)
+                                    исключаются
+                                    из расчёта, чтобы не искажать среднюю скорость продаж.</li>
+                                <li><strong>Частота продаж:</strong> Для каждой модели рассчитывается средняя частота
+                                    обычных продаж (без учёта оптовых партий).</li>
+                                <li><strong>Обнаружение разрыва:</strong> Если модель регулярно продавалась, но вдруг
+                                    перестала — это расценивается как отсутствие товара.</li>
+                                <li><strong>Порог разрыва:</strong> Минимум 7 дней без продаж при обычной еженедельной
+                                    частоте.</li>
+                                <li><strong>Упущенные единицы:</strong> Средняя скорость продаж × дни без товара.</li>
+                                <li><strong>Упущенная прибыль:</strong> Выручка × 30% (маржа).</li>
+                            </ol>
+                            <p style="margin-top: 0.5rem;"><em>⚠️ Крупные оптовые заказы (например, 1000 шт одним
+                                    заказом)
+                                    не учитываются при расчёте средней скорости, чтобы избежать ложных
+                                    срабатываний.</em>
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-lost-revenue">
+                            <div class="kpi-label">Упущенная выручка</div>
+                            <div class="kpi-value" id="totalLostRevenue">-</div>
+                        </div>
+                        <div class="kpi-card kpi-lost-profit">
+                            <div class="kpi-label">Упущенная прибыль</div>
+                            <div class="kpi-value" id="totalLostProfit">-</div>
+                        </div>
+                        <div class="kpi-card kpi-affected-models">
+                            <div class="kpi-label">Затронуто моделей</div>
+                            <div class="kpi-value" id="affectedModels">-</div>
+                        </div>
+                        <div class="kpi-card kpi-worst-day">
+                            <div class="kpi-label">Худший день</div>
+                            <div class="kpi-value" id="worstDay">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Chart -->
+                    <div class="charts-row">
+                        <div class="chart-container chart-large">
+                            <h3 class="chart-title">Упущенная прибыль по месяцам</h3>
+                            <canvas id="lostProfitMonthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Heatmap -->
+                    <div class="chart-container">
+                        <h3 class="chart-title">Календарь упущенной прибыли (последние 12 месяцев)</h3>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-color" style="background: #22c55e;"></span>
+                                Минимум</span>
+                            <span class="legend-item"><span class="legend-color" style="background: #facc15;"></span>
+                                Средне</span>
+                            <span class="legend-item"><span class="legend-color" style="background: #ef4444;"></span>
+                                Максимум</span>
+                        </div>
+                        <div id="lostProfitCalendar" class="calendar-heatmap"></div>
+                    </div>
+
+                    <!-- Models Table -->
+                    <div class="table-container">
+                        <h3 class="table-title">Детальный анализ по моделям</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table sortable" id="lostProfitTable">
+                                <thead>
+                                    <tr>
+                                        <th data-sort="model">Модель</th>
+                                        <th data-sort="category">Категория</th>
+                                        <th data-sort="lost_revenue">Упущенная выручка</th>
+                                        <th data-sort="lost_profit">Упущенная прибыль</th>
+                                        <th data-sort="days_understocked">Дней без остатка</th>
+                                        <th data-sort="lost_units">Упущено ед.</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Stockout Periods Evidence Table -->
+                    <div class="table-container">
+                        <h3 class="table-title">📋 Доказательная база: периоды отсутствия товара</h3>
+                        <p style="color: #666; font-size: 0.85rem; margin-bottom: 1rem;">
+                            Показаны периоды, когда товар активно продавался, затем был перерыв (нет остатка), и снова
+                            начались продажи.
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="data-table sortable" id="stockoutPeriodsTable">
+                                <thead>
+                                    <tr>
+                                        <th data-sort="model">Модель</th>
+                                        <th>Последняя продажа до</th>
+                                        <th>Не было в наличии</th>
+                                        <th>Первая продажа после</th>
+                                        <th data-sort="gap_days">Дней без товара</th>
+                                        <th data-sort="lost_profit">Упущ. прибыль</th>
+                                        <th data-sort="lost_units">Упущ. ед.</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Production Plan Tab -->
+                <section class="tab-content" id="tab-production">
+                    <div class="kpi-grid" style="margin-bottom: 20px;">
+                        <div class="kpi-card" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
+                            <div class="kpi-label">Товаров анализировано</div>
+                            <div class="kpi-value" id="prodItemsAnalyzed">-</div>
+                        </div>
+                        <div class="kpi-card" style="background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);">
+                            <div class="kpi-label">Нужно произвести</div>
+                            <div class="kpi-value" id="prodItemsNeedProduction">-</div>
+                        </div>
+                        <div class="kpi-card" style="background: linear-gradient(135deg, #166534 0%, #22c55e 100%);">
+                            <div class="kpi-label">Всего ед. к производству</div>
+                            <div class="kpi-value" id="prodTotalUnits">-</div>
+                        </div>
+                        <div class="kpi-card" style="background: linear-gradient(135deg, #713f12 0%, #f59e0b 100%);">
+                            <div class="kpi-label">Класс A (70% выручки)</div>
+                            <div class="kpi-value" id="prodABCdist">-</div>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar" style="margin-bottom: 20px;">
+                        <div class="filter-group">
+                            <label class="filter-label">Целевой месяц</label>
+                            <select class="filter-select" id="prodFilterMonth">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">ABC Класс</label>
+                            <select class="filter-select" id="prodFilterABC">
+                                <option value="">Все</option>
+                                <option value="A">A (топ-продажи)</option>
+                                <option value="B">B (средние)</option>
+                                <option value="C">C (низкие)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Только нужно произвести</label>
+                            <input type="checkbox" id="prodFilterNeedOnly" checked>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Поиск</label>
+                            <input type="text" class="filter-input" id="prodFilterSearch"
+                                placeholder="Название товара...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <h3 class="table-title">📋 План производства <span id="prodMonthLabel"
+                                style="font-weight:normal;color:#888;"></span></h3>
+                        <div class="table-wrapper">
+                            <table class="data-table sortable" id="productionPlanTable">
+                                <thead>
+                                    <tr>
+                                        <th data-sort="abc">ABC</th>
+                                        <th data-sort="name">Наименование</th>
+                                        <th data-sort="daily_sales">Сред/день</th>
+                                        <th data-sort="stock_free">Остаток</th>
+                                        <th data-sort="coverage_days">Дней</th>
+                                        <th data-sort="to_produce" style="background:#fef2f2;">К производству</th>
+                                        <th>Обоснование</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="dashboard.js"></script>
+    </div><!-- Close appContent -->
+</body>
+
+</html>

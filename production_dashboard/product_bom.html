@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM продуктов</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .stat.green .stat-value {
+            color: var(--green);
+        }
+
+        .stat.orange .stat-value {
+            color: var(--orange);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            background: var(--hover);
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .search:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .products {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .product {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .product.complete {
+            border-left: 4px solid var(--green);
+        }
+
+        .product.incomplete {
+            border-left: 4px solid var(--orange);
+        }
+
+        .product-header {
+            padding: 16px 20px;
+            background: var(--hover);
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .product-name {
+            font-weight: 600;
+        }
+
+        .product-meta {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .product-body {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .product.open .product-body {
+            max-height: 2000px;
+            padding: 16px 20px;
+        }
+
+        .chain-step {
+            padding: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .step-name {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .step-stage {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .step-materials {
+            font-size: 13px;
+        }
+
+        .step-materials li {
+            margin-left: 20px;
+            margin-bottom: 4px;
+        }
+
+        .raw-section {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 8px;
+        }
+
+        .raw-section.incomplete {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .raw-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .raw-list {
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔗 BOM продуктов</h1>
+        <p class="subtitle">Цепочка производства для каждого товара</p>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="complete">✅ Полные цепочки</div>
+            <div class="tab" data-tab="incomplete">⚠️ Неполные (нет истории)</div>
+        </div>
+
+        <input type="text" class="search" placeholder="🔍 Поиск продукта..." id="search">
+
+        <div id="complete-tab" class="tab-content">
+            <div class="products" id="complete-list"></div>
+        </div>
+        <div id="incomplete-tab" class="tab-content hidden">
+            <div class="products" id="incomplete-list"></div>
+        </div>
+    </div>
+
+    <script>
+        let data = null;
+        let currentTab = 'complete';
+
+        async function loadData() {
+            try {
+                const resp = await fetch('product_bom.json?t=' + Date.now());
+                data = await resp.json();
+                render();
+            } catch (e) {
+                document.getElementById('complete-list').innerHTML = '<div style="color:var(--muted);padding:40px">Запустите: py build_product_bom.py</div>';
+            }
+        }
+
+        function render() {
+            const s = data.summary;
+            document.getElementById('summary').innerHTML = `
+                <div class="stat"><div class="stat-value">${s.total_products}</div><div class="stat-label">Всего продуктов</div></div>
+                <div class="stat green"><div class="stat-value">${s.complete_count}</div><div class="stat-label">Полные цепочки</div></div>
+                <div class="stat orange"><div class="stat-value">${s.incomplete_count}</div><div class="stat-label">Неполные</div></div>
+                <div class="stat"><div class="stat-value">${s.raw_materials_count}</div><div class="stat-label">Базовое сырьё</div></div>
+            `;
+
+            renderList('complete-list', data.complete, 'complete');
+            renderList('incomplete-list', data.incomplete, 'incomplete');
+        }
+
+        function renderList(id, items, type) {
+            document.getElementById(id).innerHTML = items.length ? items.map(item => `
+                <div class="product ${type}" data-name="${item.product_name}" onclick="this.classList.toggle('open')">
+                    <div class="product-header">
+                        <div>
+                            <div class="product-name">${type === 'complete' ? '✅' : '⚠️'} ${item.product_name}</div>
+                            <div class="product-meta">Глубина цепочки: ${item.depth} | Шагов: ${item.chain.length}</div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        ${item.chain.map(step => `
+                            <div class="chain-step">
+                                <div class="step-name">⚙️ ${step.name}</div>
+                                <div class="step-stage">${step.stage} | ${step.date}</div>
+                                <ul class="step-materials">
+                                    ${step.materials.map(m => `<li>📦 ${m.name}: ${m.qty} ед</li>`).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                        
+                        ${item.raw_materials.length ? `
+                            <div class="raw-section">
+                                <div class="raw-label">🌱 Исходное сырьё:</div>
+                                <div class="raw-list">${item.raw_materials.join(', ')}</div>
+                            </div>
+                        ` : ''}
+                        
+                        ${item.incomplete_materials.length ? `
+                            <div class="raw-section incomplete">
+                                <div class="raw-label">⚠️ Нет истории производства:</div>
+                                <div class="raw-list">${item.incomplete_materials.join(', ')}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('') : '<div style="color:var(--muted);padding:20px">Нет данных</div>';
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                tab.classList.add('active');
+                currentTab = tab.dataset.tab;
+                document.getElementById(`${currentTab}-tab`).classList.remove('hidden');
+            });
+        });
+
+        // Search
+        document.getElementById('search').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const items = currentTab === 'complete' ? data.complete : data.incomplete;
+            const filtered = items.filter(p => p.product_name.toLowerCase().includes(q));
+            renderList(`${currentTab}-list`, filtered, currentTab);
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

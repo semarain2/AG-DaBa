@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эффективность производства | Модель 103 Эмаль</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🚪 Модель 103 Эмаль</h1>
+                <span class="subtitle">Эффективность производства</span>
+            </div>
+            <div class="header-right">
+                <span class="last-updated" id="lastUpdated">Загрузка...</span>
+            </div>
+        </header>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Период:</label>
+                <select id="periodFilter" class="filter-select">
+                    <option value="7">Последние 7 дней</option>
+                    <option value="14">Последние 14 дней</option>
+                    <option value="30" selected>Последние 30 дней</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Размер:</label>
+                <select id="sizeFilter" class="filter-select">
+                    <option value="">Все размеры</option>
+                    <option value="600">600 мм</option>
+                    <option value="700">700 мм</option>
+                    <option value="800">800 мм</option>
+                    <option value="900">900 мм</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Тип:</label>
+                <select id="typeFilter" class="filter-select">
+                    <option value="">Все типы</option>
+                    <option value="глухое">Глухое</option>
+                    <option value="стекло">Со стеклом</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-total">
+                <div class="kpi-icon">📋</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Всего заданий</div>
+                    <div class="kpi-value" id="totalTasks">-</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-done">
+                <div class="kpi-icon">✅</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Выполнено</div>
+                    <div class="kpi-value" id="completedTasks">-</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-progress">
+                <div class="kpi-icon">🔄</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">В работе</div>
+                    <div class="kpi-value" id="inProgressTasks">-</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-loss">
+                <div class="kpi-icon">❌</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Списания</div>
+                    <div class="kpi-value" id="lossCount">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <div class="chart-container">
+                <h3 class="section-title">
+                    <span class="title-icon">📊</span>
+                    Задания по дням
+                </h3>
+                <canvas id="tasksChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="section-title">
+                    <span class="title-icon">🏭</span>
+                    Выполнения по станкам
+                </h3>
+                <canvas id="stagesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Daily Stats Table -->
+        <div class="table-container">
+            <h3 class="section-title">
+                <span class="title-icon">📈</span>
+                Ежедневная статистика по станкам
+            </h3>
+            <div class="table-wrapper">
+                <table class="data-table" id="dailyTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Станок</th>
+                            <th>Выполнений</th>
+                            <th>Сумма работ</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tasks Table -->
+        <div class="table-container">
+            <h3 class="section-title">
+                <span class="title-icon">🚪</span>
+                Производственные задания
+            </h3>
+            <div class="filter-bar" style="margin-bottom: 1rem;">
+                <input type="text" id="taskSearch" class="search-input" placeholder="🔍 Поиск по названию...">
+                <select id="stateFilter" class="filter-select">
+                    <option value="">Все статусы</option>
+                </select>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table" id="tasksTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Название</th>
+                            <th>Размер</th>
+                            <th>Тип</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tech Cards / Plans -->
+        <div class="table-container">
+            <h3 class="section-title">
+                <span class="title-icon">📋</span>
+                Техкарты модели 103
+            </h3>
+            <div class="plans-grid" id="plansGrid"></div>
+        </div>
+
+        <!-- Losses Table -->
+        <div class="table-container" id="lossesSection">
+            <h3 class="section-title">
+                <span class="title-icon">❌</span>
+                Списания (брак)
+            </h3>
+            <div class="table-wrapper">
+                <table class="data-table" id="lossesTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Название</th>
+                            <th>Сумма</th>
+                            <th>Описание</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

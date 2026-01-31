@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Производственная аналитика</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --purple: #a78bfa;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .logo {
+            padding: 0 20px 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--hover);
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: var(--hover);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav-icon {
+            margin-right: 10px;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 20px 30px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .frame-container {
+            width: 100%;
+            height: calc(100vh - 80px);
+            border: none;
+            border-radius: 12px;
+            background: var(--card);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dashboard-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">🏭 Production</div>
+        <a class="nav-item active" data-page="home"><span class="nav-icon">🏠</span>Главная</a>
+        <a class="nav-item" data-page="batches"><span class="nav-icon">📦</span>Партии</a>
+        <a class="nav-item" data-page="flow"><span class="nav-icon">🔄</span>Поток</a>
+        <a class="nav-item" data-page="bom"><span class="nav-icon">📐</span>Сырьё/ед</a>
+        <a class="nav-item" data-page="efficiency"><span class="nav-icon">📊</span>Эффективность</a>
+        <a class="nav-item" data-page="losses"><span class="nav-icon">⚠️</span>Потери</a>
+        <a class="nav-item" data-page="chains"><span class="nav-icon">🔗</span>Цепочки</a>
+    </nav>
+
+    <main class="main">
+        <!-- Home Page -->
+        <div id="page-home">
+            <h1 class="page-title">📊 Производственная аналитика</h1>
+
+            <div class="summary-grid" id="home-summary"></div>
+
+            <div class="cards-grid">
+                <div class="dashboard-card" onclick="showPage('batches')">
+                    <div class="card-icon">📦</div>
+                    <div class="card-title">Партии и расход</div>
+                    <div class="card-desc">Детали по каждой партии: материалы, продукция, расход на 1 единицу</div>
+                </div>
+                <div class="dashboard-card" onclick="showPage('flow')">
+                    <div class="card-icon">🔄</div>
+                    <div class="card-title">Поток производства</div>
+                    <div class="card-desc">Визуализация: сырьё → операции → готовая продукция</div>
+                </div>
+                <div class="dashboard-card" onclick="showPage('bom')">
+                    <div class="card-icon">📐</div>
+                    <div class="card-title">Сырьё на единицу</div>
+                    <div class="card-desc">Сколько материалов уходит на 1 шт каждого продукта</div>
+                </div>
+                <div class="dashboard-card" onclick="showPage('efficiency')">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Эффективность</div>
+                    <div class="card-desc">Сравнение расхода со средним, выявление перерасхода</div>
+                </div>
+                <div class="dashboard-card" onclick="showPage('losses')">
+                    <div class="card-icon">⚠️</div>
+                    <div class="card-title">Потери и брак</div>
+                    <div class="card-desc">Брак, потери материалов, излишки</div>
+                </div>
+                <div class="dashboard-card" onclick="showPage('chains')">
+                    <div class="card-icon">🔗</div>
+                    <div class="card-title">Цепочки</div>
+                    <div class="card-desc">Связанные этапы производства, полный путь товара</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Embedded Pages -->
+        <div id="page-batches" class="hidden">
+            <h1 class="page-title">📦 Партии и расход</h1>
+            <iframe src="batch_costs.html" class="frame-container"></iframe>
+        </div>
+        <div id="page-flow" class="hidden">
+            <h1 class="page-title">🔄 Поток производства</h1>
+            <iframe src="flow.html" class="frame-container"></iframe>
+        </div>
+        <div id="page-bom" class="hidden">
+            <h1 class="page-title">📐 Сырьё на единицу продукции</h1>
+            <iframe src="bom.html" class="frame-container"></iframe>
+        </div>
+        <div id="page-efficiency" class="hidden">
+            <h1 class="page-title">📊 Эффективность расхода</h1>
+            <iframe src="efficiency.html" class="frame-container"></iframe>
+        </div>
+        <div id="page-losses" class="hidden">
+            <h1 class="page-title">⚠️ Потери и брак</h1>
+            <iframe src="losses.html" class="frame-container"></iframe>
+        </div>
+        <div id="page-chains" class="hidden">
+            <h1 class="page-title">🔗 Производственные цепочки</h1>
+            <iframe src="chains.html" class="frame-container"></iframe>
+        </div>
+    </main>
+
+    <script>
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+            // Show selected
+            document.getElementById('page-' + page).classList.remove('hidden');
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+        }
+
+        // Nav click handlers
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => showPage(item.dataset.page));
+        });
+
+        // Load summary
+        async function loadSummary() {
+            try {
+                const [batches, losses, efficiency, bom] = await Promise.all([
+                    fetch('batch_costs.json?t=' + Date.now()).then(r => r.json()).catch(() => ({ summary: {} })),
+                    fetch('losses.json?t=' + Date.now()).then(r => r.json()).catch(() => ({ summary: {} })),
+                    fetch('efficiency.json?t=' + Date.now()).then(r => r.json()).catch(() => ({ summary: {} })),
+                    fetch('bom.json?t=' + Date.now()).then(r => r.json()).catch(() => ({ summary: {} }))
+                ]);
+
+                document.getElementById('home-summary').innerHTML = `
+                    <div class="stat"><div class="stat-value">${batches.summary?.total_batches || 0}</div><div class="stat-label">Партий</div></div>
+                    <div class="stat"><div class="stat-value">${batches.summary?.total_volume?.toLocaleString('ru') || 0}</div><div class="stat-label">Объём</div></div>
+                    <div class="stat"><div class="stat-value">${efficiency.summary?.unique_transforms || 0}</div><div class="stat-label">Типов операций</div></div>
+                    <div class="stat"><div class="stat-value">${bom.summary?.total_products || 0}</div><div class="stat-label">Продуктов</div></div>
+                    <div class="stat"><div class="stat-value" style="color:${losses.summary?.total_defects ? 'var(--red)' : 'var(--green)'}">${losses.summary?.total_defects || 0}</div><div class="stat-label">Брак</div></div>
+                `;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        loadSummary();
+    </script>
+</body>
+
+</html>

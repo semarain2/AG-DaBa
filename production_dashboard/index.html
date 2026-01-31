@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #38bdf8;
+            --accent2: #22c55e;
+            --accent3: #f59e0b;
+            --accent4: #ef4444;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .kpi-card:nth-child(1) .kpi-value {
+            color: var(--accent);
+        }
+
+        .kpi-card:nth-child(2) .kpi-value {
+            color: var(--accent2);
+        }
+
+        .kpi-card:nth-child(3) .kpi-value {
+            color: var(--accent3);
+        }
+
+        .kpi-card:nth-child(4) .kpi-value {
+            color: var(--accent4);
+        }
+
+        .kpi-card:nth-child(5) .kpi-value {
+            color: #a78bfa;
+        }
+
+        .kpi-card:nth-child(6) .kpi-value {
+            color: #fb7185;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1000px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Table */
+        .table-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Production Dashboard</h1>
+            <div class="meta" id="meta"></div>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid">
+            <div class="loading">Загрузка...</div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">📅 Этапы и объём по дням</div>
+                <div class="chart-container">
+                    <canvas id="stagesChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">💰 Расходы на труд по дням</div>
+                <div class="chart-container">
+                    <canvas id="labourChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">📦 Расход материалов по дням</div>
+                <div class="chart-container">
+                    <canvas id="materialsChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">📈 Задания по дням</div>
+                <div class="chart-container">
+                    <canvas id="tasksChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="chart-title">🏆 Топ операций по объёму</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Операция</th>
+                        <th>Объём</th>
+                        <th>Расход на труд</th>
+                    </tr>
+                </thead>
+                <tbody id="top-stages"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const DATA_URL = 'production_data.json';
+
+        function formatNumber(n) {
+            if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+            return Math.round(n).toLocaleString('ru');
+        }
+
+        function formatCurrency(n) {
+            return Math.round(n).toLocaleString('ru') + ' сом';
+        }
+
+        async function loadData() {
+            try {
+                const response = await fetch(DATA_URL);
+                const data = await response.json();
+                renderDashboard(data);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('kpi-grid').innerHTML =
+                    '<div class="loading">Ошибка загрузки данных. Запустите fetch_production_dashboard.py</div>';
+            }
+        }
+
+        function renderDashboard(data) {
+            // Meta
+            document.getElementById('meta').textContent =
+                `Обновлено: ${new Date(data.meta.generated_at).toLocaleString('ru')}`;
+
+            // KPI
+            const kpi = data.kpi;
+            document.getElementById('kpi-grid').innerHTML = `
+                <div class="kpi-card">
+                    <div class="kpi-label">Заданий</div>
+                    <div class="kpi-value">${formatNumber(kpi.total_tasks)}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Этапов</div>
+                    <div class="kpi-value">${formatNumber(kpi.total_stages)}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Объём</div>
+                    <div class="kpi-value">${formatNumber(kpi.total_volume)}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Расход на труд</div>
+                    <div class="kpi-value">${formatNumber(kpi.total_labour_cost)}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Линий материалов</div>
+                    <div class="kpi-value">${formatNumber(kpi.total_material_lines)}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Брак (этапов)</div>
+                    <div class="kpi-value">${kpi.defect_stages}</div>
+                </div>
+            `;
+
+            // Chart defaults
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+            // Stages chart
+            const stagesDates = data.daily_stages.map(d => d.date);
+            const stagesCount = data.daily_stages.map(d => d.stages_count);
+            const stagesVolume = data.daily_stages.map(d => d.total_volume);
+
+            new Chart(document.getElementById('stagesChart'), {
+                type: 'bar',
+                data: {
+                    labels: stagesDates,
+                    datasets: [
+                        {
+                            label: 'Этапов',
+                            data: stagesCount,
+                            backgroundColor: '#38bdf8',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Объём',
+                            data: stagesVolume,
+                            type: 'line',
+                            borderColor: '#22c55e',
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { position: 'left' },
+                        y1: { position: 'right', grid: { drawOnChartArea: false } }
+                    }
+                }
+            });
+
+            // Labour chart
+            const labourCost = data.daily_stages.map(d => d.total_labour_cost);
+            new Chart(document.getElementById('labourChart'), {
+                type: 'line',
+                data: {
+                    labels: stagesDates,
+                    datasets: [{
+                        label: 'Расход на труд',
+                        data: labourCost,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Materials chart
+            const matDates = data.daily_materials.map(d => d.date);
+            const matLines = data.daily_materials.map(d => d.material_lines);
+            const matConsumed = data.daily_materials.map(d => d.total_consumed);
+
+            new Chart(document.getElementById('materialsChart'), {
+                type: 'bar',
+                data: {
+                    labels: matDates,
+                    datasets: [
+                        {
+                            label: 'Линий',
+                            data: matLines,
+                            backgroundColor: '#a78bfa'
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Tasks chart
+            const taskDates = data.daily_tasks.map(d => d.date);
+            const taskCount = data.daily_tasks.map(d => d.tasks_count);
+
+            new Chart(document.getElementById('tasksChart'), {
+                type: 'bar',
+                data: {
+                    labels: taskDates,
+                    datasets: [{
+                        label: 'Заданий',
+                        data: taskCount,
+                        backgroundColor: '#fb7185'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Top stages table
+            let tableHtml = '';
+            data.top_stages.forEach(s => {
+                tableHtml += `
+                    <tr>
+                        <td>${s.name || '—'}</td>
+                        <td>${formatNumber(s.volume || 0)}</td>
+                        <td>${formatCurrency(s.cost || 0)}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('top-stages').innerHTML = tableHtml;
+        }
+
+        loadData();
+    </script>
+</body>
+
+</html>

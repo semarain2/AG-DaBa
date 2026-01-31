@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Производственные цепочки</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --hover: #334155;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --purple: #a78bfa;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--accent), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .chain {
+            background: var(--card);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .chain-header {
+            padding: 16px 20px;
+            background: var(--hover);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chain-title {
+            font-weight: 600;
+        }
+
+        .chain-badge {
+            background: var(--purple);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .chain-flow {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .flow-start {
+            background: var(--orange);
+            color: #000;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .flow-end {
+            background: var(--green);
+            color: #000;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .flow-labour {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .flow-labour span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .chain-stages {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .chain.open .chain-stages {
+            max-height: 2000px;
+            padding: 16px 20px;
+        }
+
+        .stage {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .stage:last-child {
+            border-bottom: none;
+        }
+
+        .stage-num {
+            width: 28px;
+            height: 28px;
+            background: var(--hover);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .stage-info {
+            flex: 1;
+        }
+
+        .stage-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .stage-meta {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .stage-flow {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .stage-in {
+            color: var(--orange);
+        }
+
+        .stage-out {
+            color: var(--green);
+        }
+
+        .stage-labour {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .stage-labour-value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔗 Производственные цепочки</h1>
+
+        <div class="summary" id="summary"></div>
+
+        <div id="chains"></div>
+    </div>
+
+    <script>
+        let data = null;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('chains.json');
+                data = await resp.json();
+                render();
+            } catch (e) {
+                document.getElementById('chains').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Запустите: py build_chains.py</div>';
+            }
+        }
+
+        function render() {
+            const s = data.summary;
+            document.getElementById('summary').innerHTML = `
+                <div class="stat"><div class="stat-value">${s.total_chains}</div><div class="stat-label">Всего цепочек</div></div>
+                <div class="stat"><div class="stat-value">${s.multi_stage}</div><div class="stat-label">Многоэтапных</div></div>
+                <div class="stat"><div class="stat-value">${Math.round(s.total_labour).toLocaleString('ru')}</div><div class="stat-label">Общий труд (сом)</div></div>
+            `;
+
+            document.getElementById('chains').innerHTML = data.chains.map((c, i) => `
+                <div class="chain" onclick="this.classList.toggle('open')">
+                    <div class="chain-header">
+                        <div class="chain-title">${c.start_material} → ${c.end_product}</div>
+                        <div class="chain-badge">${c.total_stages} этап${c.total_stages > 1 ? (c.total_stages < 5 ? 'а' : 'ов') : ''}</div>
+                    </div>
+                    <div class="chain-flow">
+                        <div class="flow-start">📦 ${c.start_material}</div>
+                        <div class="flow-arrow">→→→</div>
+                        <div class="flow-end">✅ ${c.end_product}</div>
+                        <div class="flow-labour">Труд: <span>${Math.round(c.total_labour).toLocaleString('ru')} сом</span></div>
+                    </div>
+                    <div class="chain-stages">
+                        ${c.stages.map((s, j) => `
+                            <div class="stage">
+                                <div class="stage-num">${j + 1}</div>
+                                <div class="stage-info">
+                                    <div class="stage-name">${s.name}</div>
+                                    <div class="stage-meta">${s.date} ${s.employee ? '• ' + s.employee : ''}</div>
+                                    <div class="stage-flow">
+                                        <span class="stage-in">${s.in.join(', ') || '—'}</span>
+                                        → 
+                                        <span class="stage-out">${s.out.join(', ') || '—'}</span>
+                                    </div>
+                                </div>
+                                <div class="stage-labour">
+                                    <div class="stage-labour-value">${Math.round(s.labour).toLocaleString('ru')}</div>
+                                    <div style="font-size:11px;color:var(--muted)">сом</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        loadData();
+    </script>
+</body>
+
+</html>
